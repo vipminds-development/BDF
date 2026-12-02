@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+.env*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+public/video/*.mp4
+
+# 887MB — over GitHub's 100MB file limit, so it ships outside the repo
+public/downloads/bdf-media-kit.zip

@@ -1,0 +1,264 @@
+/* ==========================================================================
+   UI kit — stage, masthead, pills, cards, spec tables, player, gate
+   ========================================================================== */
+
+/* ---------- Stage (full-bleed page plate) -------------------------------- */
+.stage{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  /* Keep the centred content clear of the fixed media-contact bar. */
+  padding:0 10px var(--footer-h);
+  background-color:var(--page-base);
+  background-position:50% 50%;background-size:cover;background-repeat:no-repeat;
+}
+/* The site's own plates already carry the white left fade the content column
+   sits on, so no overlay is layered on top of them. */
+.stage--landing{background-image:url("/brand/bg-landing.webp")}
+.stage--inner{background-image:url("/brand/bg-inner.webp")}
+.stage--campaign{background-image:url("/brand/bg-campaign.webp")}
+
+.shell{
+  width:100%;max-width:var(--shell);margin:0 auto;
+  display:flex;align-items:flex-start;padding:0 10px;
+}
+.rail{width:var(--col);flex:0 0 var(--col);padding:0 10px;display:flex;flex-direction:column;gap:10px}
+.panel{flex:1;min-width:0;padding-left:56px;position:relative}
+/* On the inner pages both columns centre against each other, so whichever is
+   shorter — the rail, or a panel holding only buttons — sits in the vertical
+   middle of the page rather than hanging from the top. */
+.stage--inner .shell,.stage--campaign .shell{align-items:center}
+
+/* ---------- Film lightbox ------------------------------------------------ */
+.lightbox{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 56px;
+  background:rgba(10,16,45,.82);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  animation:fadeIn .25s var(--ease) both;
+}
+.lightbox__frame{
+  width:min(1200px,100%);max-height:100%;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  animation:riseIn .35s var(--ease) both;
+}
+.lightbox__frame video{
+  width:100%;max-height:calc(100vh - 150px);
+  border-radius:18px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.lightbox__label{
+  font-size:13px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.75);
+}
+.lightbox__close{
+  position:absolute;top:24px;right:28px;
+  width:46px;height:46px;border-radius:9999px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.12);color:#fff;
+  transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.lightbox__close:hover{background:rgba(255,255,255,.24);transform:rotate(90deg)}
+.lightbox__close svg{width:20px;height:20px;display:block}
+/* Full-page variant: edge to edge, the film as large as the screen allows. */
+.lightbox--full{padding:0;background:#000;backdrop-filter:none;-webkit-backdrop-filter:none}
+.lightbox--full .lightbox__frame{
+  width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;gap:0;
+}
+.lightbox--full .lightbox__frame video{
+  width:100%;height:100%;max-height:none;
+  object-fit:contain;border-radius:0;box-shadow:none;background:#000;
+}
+/* Sits above the film, clear of the player's own controls at the bottom. */
+.lightbox--full .lightbox__label{position:absolute;top:36px;left:38px;z-index:2}
+.lightbox--full .lightbox__close{
+  z-index:2;background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.25);
+}
+.lightbox--full .lightbox__close:hover{background:rgba(0,0,0,.8)}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ---------- Media contact footer ----------------------------------------- */
+.footer{
+  position:fixed;inset:auto 0 0 0;z-index:40;
+  background:var(--dark-blue);color:#fff;
+}
+.footer__inner{
+  min-height:var(--footer-h);padding:12px 24px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;
+  font-size:13px;font-weight:500;line-height:1.4;
+  text-transform:uppercase;letter-spacing:.07em;text-align:center;
+}
+.footer strong{font-weight:700;letter-spacing:.09em}
+.footer__sep{opacity:.45}
+.footer a{transition:opacity .25s var(--ease)}
+.footer a:hover{opacity:.65}
+
+/* ---------- Masthead ----------------------------------------------------- */
+.masthead{position:fixed;inset:20px 20px auto 20px;z-index:40;display:flex;justify-content:center;pointer-events:none}
+.masthead__bar{
+  pointer-events:auto;width:100%;max-width:1200px;
+  /* Equal outer columns put the nav on the bar's true centre, whatever the
+     logo and CTA happen to measure. */
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:16px;padding:10px;border-radius:100px;
+  background:rgba(255,255,255,.59);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px rgba(40,56,127,.10);
+}
+.masthead__logo{width:255px;justify-self:start;margin-left:16px}
+.masthead__nav{display:flex;align-items:center}
+.masthead__nav a{
+  padding:13px 20px;font-size:16px;font-weight:600;text-transform:uppercase;
+  color:var(--nav-ink);position:relative;transition:color .25s var(--ease);
+}
+.masthead__nav a::after{
+  content:"";position:absolute;left:20px;right:20px;bottom:8px;height:2px;
+  background:var(--dark-blue);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s var(--ease);
+}
+.masthead__nav a:hover{color:var(--dark-blue)}
+.masthead__nav a:hover::after,.masthead__nav a[aria-current="page"]::after{transform:scaleX(1)}
+.masthead__nav a[aria-current="page"]{color:var(--dark-blue)}
+/* Label stacks onto two lines, so the CTA sits inside the bar's 10px padding
+   instead of spanning its full height. */
+.masthead__cta{
+  justify-self:end;display:flex;align-items:center;gap:10px;
+  padding:5px 5px 5px 18px;border-radius:3000px;background:var(--dark-blue);color:#fff;
+  font-size:13px;font-weight:600;text-transform:uppercase;white-space:nowrap;
+  transition:filter .25s var(--ease);
+}
+.masthead__cta-label{line-height:1.2;letter-spacing:.02em}
+.masthead__cta:hover{filter:brightness(1.18)}
+.masthead__cta .pill__icon{flex:0 0 32px;width:32px;height:32px;background:#fff;color:var(--dark-blue)}
+.masthead__cta .pill__icon svg{width:13px;height:13px}
+
+/* ---------- Pills -------------------------------------------------------- */
+.pill{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;min-height:55px;padding:5px 5px 5px 0;
+  border-radius:var(--pill-radius);background:#fff;border:1px solid transparent;
+  text-align:center;
+  transition:background .3s var(--ease),color .3s var(--ease),
+             transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.pill__label{flex:1;padding:0 10px 0 20px;font-size:16px;font-weight:600;line-height:1.2;text-transform:uppercase;color:#000}
+.pill__icon{
+  flex:0 0 40px;width:40px;height:40px;border-radius:9999px;
+  background:var(--dark-blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+}
+.pill__icon svg{width:16px;height:16px;display:block}
+.pill:hover{transform:translateX(4px);box-shadow:0 10px 30px rgba(40,56,127,.16)}
+.pill:hover .pill__icon{transform:translateX(3px)}
+
+.pill--outline{background:transparent;border-color:var(--dark-blue)}
+.pill--outline:hover{background:rgba(255,255,255,.65)}
+
+.pill.is-active{background:var(--dark-blue)}
+.pill.is-active .pill__label{color:#fff}
+.pill.is-active .pill__icon{background:#fff;color:var(--dark-blue)}
+
+/* small dark pill — DOWNLOAD PDF */
+.dl{
+  display:inline-flex;align-items:center;gap:10px;height:50px;padding:5px 5px 5px 18px;
+  border-radius:3000px;background:var(--dark-blue);color:#fff;
+  font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;
+  transition:filter .25s var(--ease),transform .25s var(--ease);
+}
+.dl:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.dl__icon{
+  width:20px;height:20px;border-radius:9999px;background:#fff;color:var(--dark-blue);
+  display:flex;align-items:center;justify-content:center;flex:0 0 20px;
+}
+.dl__icon svg{width:9px;height:9px}
+
+/* ---------- Landing ------------------------------------------------------ */
+.landing__logo{margin-bottom:88px;width:304px}
+.landing__meta{margin-top:92px;font-size:21px;line-height:1.25;color:var(--body-ink);white-space:nowrap}
+.landing__meta strong{font-weight:700}
+.landing__meta span{display:block}
+.landing__meta span + span{margin-top:5px}
+
+/* ---------- Cards -------------------------------------------------------- */
+.card{
+  /* A scrollbar is always drawn just inside the border, so a transparent 30px
+     right border leaves 30px of card to the RIGHT of the bar. The white
+     background still paints under it (background-clip stays border-box), so the
+     plate looks unchanged — only the bar moves inward. */
+  background:#fff;border-radius:var(--card-radius);padding:34px 10px 34px 40px;
+  border-right:30px solid transparent;
+  box-shadow:0 24px 60px rgba(40,56,127,.13);
+  max-height:70vh;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--cloudy) transparent;
+  animation:slideIn .55s var(--ease) both;
+}
+.card::-webkit-scrollbar{width:8px}
+.card::-webkit-scrollbar-thumb{background:var(--cloudy);border-radius:99px}
+/* Bare sections carry no plate, but still scroll once they outgrow 70vh. */
+.card--bare{
+  background:transparent;box-shadow:none;padding:0 10px 0 0;
+  /* No plate here, so no rounding — the inherited radius only clipped the
+     corners of the buttons sitting at the top and bottom of the scroll area. */
+  border-radius:0;
+  border-right:30px solid transparent;max-height:70vh;overflow-y:auto;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+
+.card p{font-size:18px;line-height:27px;text-align:center;color:var(--body-ink)}
+.card p + p{margin-top:20px}
+.card__foot{display:flex;justify-content:center;margin-top:28px}
+
+/* ---------- Spec table --------------------------------------------------- */
+.spec{width:100%;border-collapse:collapse}
+.spec th,.spec td{padding:14px 0;vertical-align:top;border-bottom:1px solid var(--misty)}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+.spec th{text-align:left;width:42%;padding-right:20px;font-size:18px;font-weight:700;line-height:21.6px;text-transform:uppercase;color:var(--body-ink)}
+.spec td{text-align:right;font-size:16px;font-weight:400;line-height:19.2px;color:var(--body-ink)}
+.spec td span{display:block}
+.spec td span + span{margin-top:5px}
+.spec a:hover{color:var(--twilight);text-decoration:underline}
+
+/* ---------- Film + downloads --------------------------------------------- */
+/* The film tab is just the buttons — each one opens its own film. */
+.filmcta{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.filmcta .pill{width:340px}
+.subrail{display:flex;flex-direction:column;gap:10px;width:340px;flex:0 0 340px;padding-right:24px}
+.filmrow{display:flex;align-items:flex-start}
+.filmrow__body{flex:1;min-width:0}
+.player{background:#000;border-radius:22px;overflow:hidden;aspect-ratio:16/9;width:100%}
+.player video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.filmnote{margin-top:14px;text-align:center;font-size:14px;color:var(--dark-blue);opacity:.75}
+
+.dgrid{display:flex;flex-direction:column;gap:10px;max-width:390px}
+.dcols{display:flex;align-items:flex-start;gap:24px}
+.dcols__rail{flex:0 0 340px}
+.dcols__body{flex:1;min-width:0}
+
+.socialrow{display:flex;gap:10px;margin-top:26px}
+.socialrow a{
+  width:40px;height:40px;border-radius:9999px;background:var(--dark-blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .25s var(--ease),filter .25s var(--ease);
+}
+.socialrow a:hover{transform:translateY(-3px);filter:brightness(1.2)}
+.socialrow svg{width:17px;height:17px}
+
+/* ---------- Desktop gate ------------------------------------------------- */
+.gate{
+  display:none;position:fixed;inset:0;z-index:9999;background:var(--page-tint);
+  flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:40px 28px;gap:22px;
+}
+.gate img{width:230px}
+.gate h1{font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dark-blue);line-height:1.5}
+.gate p{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--body-ink);opacity:.7}
+@media (max-width:1023px){ .gate{display:flex} body:has(.gate){overflow:hidden} }
+
+@media (max-width:1240px){
+  .panel{padding-left:34px}
+  .card{padding:30px}
+  .subrail,.dcols__rail{width:290px;flex:0 0 290px}
+}
